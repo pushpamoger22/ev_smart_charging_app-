@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EV Smart Charging Application - Complete Documentation</title>
+<style>
+  @page { margin: 20mm 15mm; size: A4; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #1f2937; line-height: 1.7; padding: 40px; max-width: 1000px; margin: 0 auto; }
+  h1 { font-size: 28px; color: #059669; border-bottom: 3px solid #10b981; padding-bottom: 10px; margin-bottom: 10px; }
+  h2 { font-size: 22px; color: #111827; margin-top: 40px; margin-bottom: 12px; border-left: 4px solid #10b981; padding-left: 12px; }
+  h3 { font-size: 17px; color: #374151; margin-top: 24px; margin-bottom: 8px; }
+  h4 { font-size: 15px; color: #059669; margin-top: 16px; margin-bottom: 6px; }
+  p { margin-bottom: 10px; font-size: 14px; }
+  ul, ol { margin-left: 24px; margin-bottom: 12px; font-size: 14px; }
+  li { margin-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 13px; }
+  th { background: #059669; color: white; padding: 10px 12px; text-align: left; font-weight: 600; }
+  td { padding: 8px 12px; border-bottom: 1px solid #e5e7eb; }
+  tr:nth-child(even) { background: #f9fafb; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 13px; color: #dc2626; font-family: 'Consolas', monospace; }
+  pre { background: #1f2937; color: #e5e7eb; padding: 16px; border-radius: 8px; overflow-x: auto; margin: 10px 0 16px; font-size: 13px; line-height: 1.5; }
+  pre code { background: none; color: #e5e7eb; padding: 0; }
+  .cover { text-align: center; padding: 80px 0; page-break-after: always; }
+  .cover h1 { font-size: 36px; border: none; color: #111827; margin-bottom: 8px; }
+  .cover .subtitle { font-size: 20px; color: #059669; margin-bottom: 30px; }
+  .cover .meta { font-size: 14px; color: #6b7280; margin-top: 40px; }
+  .cover .logo { font-size: 64px; margin-bottom: 20px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; margin: 2px; }
+  .badge-green { background: #d1fae5; color: #065f46; }
+  .badge-blue { background: #dbeafe; color: #1e40af; }
+  .badge-amber { background: #fef3c7; color: #92400e; }
+  .badge-red { background: #fee2e2; color: #991b1b; }
+  .note { background: #ecfdf5; border: 1px solid #a7f3d0; padding: 12px 16px; border-radius: 8px; margin: 12px 0; font-size: 13px; }
+  .warning { background: #fef3c7; border: 1px solid #fcd34d; padding: 12px 16px; border-radius: 8px; margin: 12px 0; font-size: 13px; }
+  .section { page-break-inside: avoid; }
+  .flow-box { display: inline-block; background: #f0fdf4; border: 2px solid #86efac; padding: 8px 16px; border-radius: 8px; margin: 4px; font-size: 13px; font-weight: 600; }
+  .arrow { display: inline-block; margin: 0 4px; color: #059669; font-weight: bold; }
+  .toc { background: #f9fafb; padding: 24px; border-radius: 10px; margin: 20px 0; }
+  .toc a { color: #059669; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .toc ol { margin-left: 20px; }
+  .toc li { margin-bottom: 6px; font-size: 14px; }
+  .formula { background: #eff6ff; border: 1px solid #bfdbfe; padding: 12px 16px; border-radius: 8px; margin: 10px 0; font-family: 'Consolas', monospace; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 30px 0; }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+  <div class="logo">⚡</div>
+  <h1>EV Smart Charging Application</h1>
+  <div class="subtitle">Complete Application Documentation</div>
+  <p style="font-size:16px; color:#4b5563;">
+    A Full-Stack Web Application for Electric Vehicle Charging Station<br>
+    Location, Smart Scheduling &amp; Booking Management
+  </p>
+  <div class="meta">
+    <p><strong>Tech Stack:</strong> React.js &bull; Node.js &bull; Express.js &bull; MongoDB &bull; Socket.IO</p>
+    <p><strong>Version:</strong> 1.0.0</p>
+    <p><strong>Date:</strong> May 2026</p>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<h2 id="toc">Table of Contents</h2>
+<div class="toc">
+  <ol>
+    <li><a href="#overview">Project Overview</a></li>
+    <li><a href="#techstack">Technology Stack</a></li>
+    <li><a href="#architecture">System Architecture</a></li>
+    <li><a href="#structure">Project Structure</a></li>
+    <li><a href="#features">Features Overview</a></li>
+    <li><a href="#setup">Setup &amp; Installation</a></li>
+    <li><a href="#env">Environment Configuration</a></li>
+    <li><a href="#database">Database Design</a></li>
+    <li><a href="#models">Data Models (Schemas)</a></li>
+    <li><a href="#api">API Endpoints</a></li>
+    <li><a href="#middleware">Middleware</a></li>
+    <li><a href="#algorithm">Smart Charging Algorithm</a></li>
+    <li><a href="#scheduler">Background Scheduler</a></li>
+    <li><a href="#realtime">Real-Time Updates (WebSocket)</a></li>
+    <li><a href="#frontend">Frontend Architecture</a></li>
+    <li><a href="#pages">Application Pages</a></li>
+    <li><a href="#components">Reusable Components</a></li>
+    <li><a href="#state">State Management</a></li>
+    <li><a href="#services">Client Services</a></li>
+    <li><a href="#styling">UI Design System</a></li>
+    <li><a href="#security">Security</a></li>
+    <li><a href="#seed">Seed Data</a></li>
+    <li><a href="#scripts">Available Scripts</a></li>
+    <li><a href="#workflow">User Workflow</a></li>
+  </ol>
+</div>
+
+<!-- 1. PROJECT OVERVIEW -->
+<h2 id="overview">1. Project Overview</h2>
+<p>
+  The <strong>EV Smart Charging Application</strong> is a comprehensive full-stack web application designed to solve two key challenges in the Electric Vehicle ecosystem:
+</p>
+<ol>
+  <li><strong>Charging Station Locator:</strong> Helps EV owners find nearby charging stations with real-time availability information, interactive maps, and detailed station information.</li>
+  <li><strong>Smart Charging Scheduling:</strong> Uses an intelligent optimization algorithm to schedule charging sessions based on energy demand, pricing, station load, and user convenience — reducing peak grid load and lowering costs for users.</li>
+</ol>
+<p>The application supports multiple user roles (User, Admin, Station Owner), full booking lifecycle management, real-time station updates via WebSockets, and a background scheduler that continuously optimizes the charging ecosystem.</p>
+
+<!-- 2. TECHNOLOGY STACK -->
+<h2 id="techstack">2. Technology Stack</h2>
+<h3>Backend</h3>
+<table>
+  <tr><th>Technology</th><th>Version</th><th>Purpose</th></tr>
+  <tr><td>Node.js</td><td>v16+</td><td>Server-side JavaScript runtime</td></tr>
+  <tr><td>Express.js</td><td>4.18.2</td><td>Web application framework</td></tr>
+  <tr><td>MongoDB</td><td>Latest</td><td>NoSQL document database</td></tr>
+  <tr><td>Mongoose</td><td>8.0.3</td><td>MongoDB Object Data Modeling (ODM)</td></tr>
+  <tr><td>Socket.IO</td><td>4.7.4</td><td>Real-time bidirectional communication</td></tr>
+  <tr><td>JSON Web Token</td><td>9.0.2</td><td>Authentication tokens</td></tr>
+  <tr><td>bcryptjs</td><td>2.4.3</td><td>Password hashing</td></tr>
+  <tr><td>Helmet</td><td>7.1.0</td><td>HTTP security headers</td></tr>
+  <tr><td>CORS</td><td>2.8.5</td><td>Cross-Origin Resource Sharing</td></tr>
+  <tr><td>Morgan</td><td>1.10.0</td><td>HTTP request logging</td></tr>
+  <tr><td>node-cron</td><td>3.0.3</td><td>Background task scheduling</td></tr>
+  <tr><td>express-validator</td><td>7.0.1</td><td>Input validation &amp; sanitization</td></tr>
+  <tr><td>dotenv</td><td>16.3.1</td><td>Environment variable management</td></tr>
+  <tr><td>Nodemon</td><td>3.0.2</td><td>Auto-restart during development</td></tr>
+  <tr><td>Concurrently</td><td>8.2.2</td><td>Run multiple commands simultaneously</td></tr>
+</table>
+
+<h3>Frontend</h3>
+<table>
+  <tr><th>Technology</th><th>Version</th><th>Purpose</th></tr>
+  <tr><td>React</td><td>18.2.0</td><td>UI component library</td></tr>
+  <tr><td>React Router DOM</td><td>6.21.1</td><td>Client-side routing</td></tr>
+  <tr><td>Axios</td><td>1.6.2</td><td>HTTP client for API calls</td></tr>
+  <tr><td>Leaflet</td><td>1.9.4</td><td>Interactive map library</td></tr>
+  <tr><td>React-Leaflet</td><td>4.2.1</td><td>React wrapper for Leaflet</td></tr>
+  <tr><td>Recharts</td><td>2.10.3</td><td>Charts and data visualization</td></tr>
+  <tr><td>Socket.IO Client</td><td>4.7.4</td><td>Real-time WebSocket client</td></tr>
+  <tr><td>React Icons</td><td>4.12.0</td><td>Icon library (Feather icons)</td></tr>
+  <tr><td>React Toastify</td><td>9.1.3</td><td>Toast notification system</td></tr>
+  <tr><td>date-fns</td><td>3.0.6</td><td>Date utility functions</td></tr>
+</table>
+
+<!-- 3. SYSTEM ARCHITECTURE -->
+<h2 id="architecture">3. System Architecture</h2>
+<h3>High-Level Architecture</h3>
+<pre><code>┌─────────────────────┐     HTTP/REST      ┌──────────────────────┐     Mongoose     ┌──────────────┐
+│   React Frontend    │ ◄──────────────────► │   Express Backend    │ ◄──────────────► │   MongoDB    │
+│   (Port 3000)       │                      │   (Port 5000)        │                  │  (Port 27017)│
+│                     │     WebSocket        │                      │                  │              │
+│   - React Router    │ ◄──────────────────► │   - REST API         │                  │  Collections:│
+│   - Axios Client    │     Socket.IO        │   - Socket.IO Server │                  │  - users     │
+│   - Leaflet Maps    │                      │   - JWT Auth         │                  │  - stations  │
+│   - Recharts        │                      │   - Cron Scheduler   │                  │  - bookings  │
+│   - Context API     │                      │   - Smart Algorithm  │                  │  - energy    │
+└─────────────────────┘                      └──────────────────────┘                  │    prices    │
+                                                                                       └──────────────┘</code></pre>
+
+<h3>Data Flow</h3>
+<ol>
+  <li>User authenticates → JWT token stored in browser localStorage</li>
+  <li>Axios interceptor attaches token to every API request automatically</li>
+  <li><code>protect</code> middleware on server verifies JWT and loads user</li>
+  <li>API processes request, interacts with MongoDB via Mongoose</li>
+  <li>Socket.IO maintains persistent WebSocket connection for real-time station updates</li>
+  <li>Background cron job runs every 5 minutes updating booking statuses and station loads</li>
+</ol>
+
+<!-- 4. PROJECT STRUCTURE -->
+<h2 id="structure">4. Project Structure</h2>
+<pre><code>EVBookings/
+├── .env                          # Environment variables
+├── .gitignore                    # Git ignore rules
+├── README.md                     # Project readme
+├── package.json                  # Backend dependencies &amp; scripts
+│
+├── server/
+│   ├── server.js                 # Express app entry point + Socket.IO setup
+│   ├── config/
+│   │   └── db.js                 # MongoDB connection utility
+│   ├── middleware/
+│   │   ├── auth.js               # JWT auth &amp; role-based authorization
+│   │   └── validators.js         # Request validation rules
+│   ├── models/
+│   │   ├── User.js               # User schema (auth, vehicle, preferences)
+│   │   ├── Station.js            # Station schema (location, connectors, pricing)
+│   │   ├── Booking.js            # Booking schema (scheduling, cost, status)
+│   │   └── EnergyPrice.js        # Energy price schema (hourly pricing)
+│   ├── routes/
+│   │   ├── auth.js               # Authentication endpoints
+│   │   ├── stations.js           # Station CRUD &amp; search endpoints
+│   │   ├── bookings.js           # Booking management endpoints
+│   │   ├── scheduling.js         # Smart scheduling endpoints
+│   │   └── dashboard.js          # Dashboard statistics endpoints
+│   ├── utils/
+│   │   └── scheduler.js          # Smart charging algorithm &amp; cron jobs
+│   └── seed/
+│       └── seedData.js           # Database seeding script
+│
+└── client/
+    ├── package.json              # Frontend dependencies
+    ├── public/
+    │   └── index.html            # HTML template
+    └── src/
+        ├── index.js              # React entry point
+        ├── index.css             # Global styles &amp; design system
+        ├── App.js                # Routing configuration
+        ├── pages/
+        │   ├── Login.js          # Login page
+        │   ├── Register.js       # Registration page
+        │   ├── Dashboard.js      # User dashboard
+        │   ├── StationLocator.js # Station search &amp; map
+        │   ├── StationDetail.js  # Individual station details
+        │   ├── SmartScheduling.js# Smart scheduler interface
+        │   ├── MyBookings.js     # Booking management
+        │   ├── Profile.js        # User profile settings
+        │   └── AddStation.js     # Admin: add new station
+        ├── components/
+        │   ├── Layout.js         # App shell (sidebar + content)
+        │   ├── StationCard.js    # Station list card
+        │   ├── StationMap.js     # Leaflet map component
+        │   ├── BookingModal.js   # Booking creation modal
+        │   └── DemandForecast.js # 24-hour demand chart
+        ├── context/
+        │   └── AuthContext.js    # Authentication state management
+        └── services/
+            ├── api.js            # Axios HTTP client config
+            └── socket.js         # Socket.IO client helpers</code></pre>
+
+<!-- 5. FEATURES OVERVIEW -->
+<h2 id="features">5. Features Overview</h2>
+
+<h3>5.1 User Authentication &amp; Authorization</h3>
+<ul>
+  <li>User registration with email, password, phone, and optional vehicle details</li>
+  <li>Secure login with JWT token (7-day expiry)</li>
+  <li>Password hashing using bcrypt (12 salt rounds)</li>
+  <li>Role-based access control: <code>user</code>, <code>admin</code>, <code>station_owner</code></li>
+  <li>Protected routes on both frontend and backend</li>
+  <li>Auto-redirect to login on token expiry (401 response)</li>
+</ul>
+
+<h3>5.2 Charging Station Locator</h3>
+<ul>
+  <li>Interactive Leaflet map with color-coded markers (green = available, red = occupied)</li>
+  <li>Geospatial search using MongoDB 2dsphere index</li>
+  <li>Filter by: connector type, energy source, availability, power level</li>
+  <li>Text search by station name, city, or address</li>
+  <li>Distance calculation using Haversine formula</li>
+  <li>Grid/List view toggle</li>
+  <li>Detailed station pages with connectors, amenities, pricing, and operating hours</li>
+  <li>Favorite stations feature</li>
+</ul>
+
+<h3>5.3 Smart Charging Scheduling</h3>
+<ul>
+  <li>Multi-factor optimization algorithm with weighted scoring</li>
+  <li>Considers: energy price (35%), grid demand (25%), station load (20%), user convenience (20%)</li>
+  <li>24-hour demand forecast visualization</li>
+  <li>Real-time grid demand indicator with recommendations</li>
+  <li>Savings calculation comparing optimized vs. requested time</li>
+  <li>Score breakdown for transparency</li>
+</ul>
+
+<h3>5.4 Booking Management</h3>
+<ul>
+  <li>Full booking lifecycle: Scheduled → Active → Completed</li>
+  <li>Cancel support for scheduled and active bookings</li>
+  <li>Conflict detection (prevents double-booking same connector/time)</li>
+  <li>Cost calculation based on energy and time</li>
+  <li>Vehicle info tracking (battery capacity, charge levels)</li>
+  <li>Charging details upon completion (energy delivered, peak power, final charge)</li>
+  <li>Rating and review system for completed sessions</li>
+</ul>
+
+<h3>5.5 Real-Time Updates</h3>
+<ul>
+  <li>WebSocket connection via Socket.IO</li>
+  <li>Live station availability updates when connectors change status</li>
+  <li>Per-station room subscriptions (join/leave)</li>
+  <li>Automatic connector status updates on booking actions</li>
+</ul>
+
+<h3>5.6 Dashboard &amp; Analytics</h3>
+<ul>
+  <li>Personal stats: total bookings, energy consumed, total spent, smart savings</li>
+  <li>CO₂ savings calculation (0.5 kg CO₂ per kWh vs. gasoline)</li>
+  <li>24-hour demand forecast bar chart</li>
+  <li>Recent bookings list</li>
+  <li>Vehicle info display with charge level visualization</li>
+  <li>Admin overview: total stations, users, bookings, active sessions</li>
+</ul>
+
+<h3>5.7 Admin Features</h3>
+<ul>
+  <li>Add new charging stations with full details</li>
+  <li>Configure connectors, pricing, operating hours, amenities</li>
+  <li>Admin sidebar section (visible only to admin/station_owner roles)</li>
+</ul>
+
+<!-- 6. SETUP & INSTALLATION -->
+<h2 id="setup">6. Setup &amp; Installation</h2>
+
+<h3>Prerequisites</h3>
+<ul>
+  <li><strong>Node.js</strong> v16 or higher — <a href="https://nodejs.org">https://nodejs.org</a></li>
+  <li><strong>MongoDB</strong> running locally on port 27017 — <a href="https://www.mongodb.com/try/download/community">Download</a></li>
+  <li><strong>npm</strong> (included with Node.js)</li>
+</ul>
+
+<h3>Step-by-Step Installation</h3>
+<pre><code># 1. Navigate to project directory
+cd EVBookings
+
+# 2. Install backend dependencies
+npm install
+
+# 3. Install frontend dependencies
+cd client
+npm install
+cd ..
+
+# 4. Make sure MongoDB is running (check on Windows)
+Get-Service MongoDB
+
+# 5. Seed the database with demo data
+npm run seed
+
+# 6. Start the application (both servers)
+npm run dev</code></pre>
+
+<p>The application will start at:</p>
+<ul>
+  <li><strong>Frontend:</strong> <code>http://localhost:3000</code></li>
+  <li><strong>Backend API:</strong> <code>http://localhost:5000</code></li>
+</ul>
+
+<!-- 7. ENVIRONMENT CONFIGURATION -->
+<h2 id="env">7. Environment Configuration</h2>
+<p>The <code>.env</code> file in the project root contains:</p>
+<table>
+  <tr><th>Variable</th><th>Value</th><th>Description</th></tr>
+  <tr><td><code>PORT</code></td><td>5000</td><td>Backend server port</td></tr>
+  <tr><td><code>MONGODB_URI</code></td><td>mongodb://localhost:27017/ev_charging_app</td><td>MongoDB connection string</td></tr>
+  <tr><td><code>JWT_SECRET</code></td><td>ev_charging_secret_key_2024_secure</td><td>Secret key for signing JWT tokens</td></tr>
+  <tr><td><code>JWT_EXPIRE</code></td><td>7d</td><td>JWT token expiration (7 days)</td></tr>
+  <tr><td><code>NODE_ENV</code></td><td>development</td><td>Application environment</td></tr>
+</table>
+
+<!-- 8. DATABASE DESIGN -->
+<h2 id="database">8. Database Design</h2>
+<p>The application uses <strong>MongoDB</strong> (NoSQL document database) with <strong>Mongoose ODM</strong>. Data is stored in 4 collections:</p>
+<table>
+  <tr><th>Collection</th><th>Document Count (Seeded)</th><th>Purpose</th></tr>
+  <tr><td><code>users</code></td><td>2</td><td>User accounts, vehicles, preferences</td></tr>
+  <tr><td><code>stations</code></td><td>8</td><td>Charging stations with connectors &amp; pricing</td></tr>
+  <tr><td><code>bookings</code></td><td>0</td><td>Charging session bookings</td></tr>
+  <tr><td><code>energyprices</code></td><td>168</td><td>Hourly energy pricing (24h × 7 days)</td></tr>
+</table>
+
+<h3>Entity Relationships</h3>
+<pre><code>  User (1) ──────── (N) Booking
+                          │
+  Station (1) ────── (N) Booking
+    │
+    └── Connectors[] (embedded subdocuments)
+
+  User.favoriteStations[] ──► Station (references)
+  Station.owner ──► User (reference)
+  Connector.currentSession ──► Booking (reference)</code></pre>
+
+<!-- 9. DATA MODELS -->
+<h2 id="models">9. Data Models (Schemas)</h2>
+
+<h3>9.1 User Model</h3>
+<table>
+  <tr><th>Field</th><th>Type</th><th>Required</th><th>Details</th></tr>
+  <tr><td><code>name</code></td><td>String</td><td>Yes</td><td>Max 50 characters, trimmed</td></tr>
+  <tr><td><code>email</code></td><td>String</td><td>Yes</td><td>Unique, lowercase, regex validated</td></tr>
+  <tr><td><code>password</code></td><td>String</td><td>Yes</td><td>Min 6 chars, bcrypt hashed (12 rounds)</td></tr>
+  <tr><td><code>phone</code></td><td>String</td><td>No</td><td>Trimmed</td></tr>
+  <tr><td><code>role</code></td><td>Enum</td><td>No</td><td>'user' (default), 'admin', 'station_owner'</td></tr>
+  <tr><td><code>vehicle.make</code></td><td>String</td><td>No</td><td>Vehicle manufacturer</td></tr>
+  <tr><td><code>vehicle.model</code></td><td>String</td><td>No</td><td>Vehicle model name</td></tr>
+  <tr><td><code>vehicle.year</code></td><td>Number</td><td>No</td><td>Manufacturing year</td></tr>
+  <tr><td><code>vehicle.batteryCapacity</code></td><td>Number</td><td>No</td><td>Battery capacity in kWh</td></tr>
+  <tr><td><code>vehicle.currentCharge</code></td><td>Number</td><td>No</td><td>Current charge percentage</td></tr>
+  <tr><td><code>preferences.maxChargingCost</code></td><td>Number</td><td>No</td><td>Maximum cost per session (₹)</td></tr>
+  <tr><td><code>preferences.preferredChargingTime</code></td><td>String</td><td>No</td><td>'morning', 'afternoon', 'evening', 'night'</td></tr>
+  <tr><td><code>preferences.notificationsEnabled</code></td><td>Boolean</td><td>No</td><td>Default: true</td></tr>
+  <tr><td><code>favoriteStations</code></td><td>Array&lt;ObjectId&gt;</td><td>No</td><td>References to Station documents</td></tr>
+</table>
+<p><strong>Methods:</strong></p>
+<ul>
+  <li><code>matchPassword(password)</code> — Compares entered password with stored hash using bcrypt</li>
+  <li><code>getSignedToken()</code> — Generates JWT containing user ID and role</li>
+</ul>
+<p><strong>Pre-save Hook:</strong> Automatically hashes password with bcrypt (12 salt rounds) whenever the password field is modified.</p>
+
+<h3>9.2 Station Model</h3>
+<table>
+  <tr><th>Field</th><th>Type</th><th>Required</th><th>Details</th></tr>
+  <tr><td><code>name</code></td><td>String</td><td>Yes</td><td>Station name, trimmed</td></tr>
+  <tr><td><code>description</code></td><td>String</td><td>No</td><td>Station description</td></tr>
+  <tr><td><code>address.street</code></td><td>String</td><td>Yes</td><td>Street address</td></tr>
+  <tr><td><code>address.city</code></td><td>String</td><td>Yes</td><td>City</td></tr>
+  <tr><td><code>address.state</code></td><td>String</td><td>Yes</td><td>State</td></tr>
+  <tr><td><code>address.zipCode</code></td><td>String</td><td>Yes</td><td>PIN/ZIP code</td></tr>
+  <tr><td><code>address.country</code></td><td>String</td><td>No</td><td>Default: 'India'</td></tr>
+  <tr><td><code>location.type</code></td><td>String</td><td>—</td><td>Always 'Point' (GeoJSON)</td></tr>
+  <tr><td><code>location.coordinates</code></td><td>[Number]</td><td>Yes</td><td>[longitude, latitude] — 2dsphere indexed</td></tr>
+  <tr><td><code>connectors[]</code></td><td>Subdocument Array</td><td>—</td><td>See Connector sub-schema below</td></tr>
+  <tr><td><code>amenities</code></td><td>Array&lt;String&gt;</td><td>No</td><td>Enum: wifi, restroom, cafe, parking, shopping, restaurant, lounge, valet</td></tr>
+  <tr><td><code>operatingHours.open</code></td><td>String</td><td>No</td><td>Default: '00:00'</td></tr>
+  <tr><td><code>operatingHours.close</code></td><td>String</td><td>No</td><td>Default: '23:59'</td></tr>
+  <tr><td><code>operatingHours.is24Hours</code></td><td>Boolean</td><td>No</td><td>Default: true</td></tr>
+  <tr><td><code>pricing.perKwh</code></td><td>Number</td><td>Yes</td><td>Price per kilowatt-hour (₹)</td></tr>
+  <tr><td><code>pricing.perMinute</code></td><td>Number</td><td>No</td><td>Price per minute (₹), default: 0</td></tr>
+  <tr><td><code>pricing.currency</code></td><td>String</td><td>No</td><td>Default: 'INR'</td></tr>
+  <tr><td><code>energySource</code></td><td>Enum</td><td>No</td><td>'grid' (default), 'solar', 'wind', 'hybrid'</td></tr>
+  <tr><td><code>currentLoad</code></td><td>Number</td><td>No</td><td>Current capacity usage (%), default: 0</td></tr>
+  <tr><td><code>maxCapacity</code></td><td>Number</td><td>Yes</td><td>Total power capacity in kW</td></tr>
+  <tr><td><code>rating.average</code></td><td>Number</td><td>No</td><td>Average rating (0-5)</td></tr>
+  <tr><td><code>rating.count</code></td><td>Number</td><td>No</td><td>Total number of ratings</td></tr>
+  <tr><td><code>owner</code></td><td>ObjectId</td><td>No</td><td>Reference to User</td></tr>
+  <tr><td><code>isActive</code></td><td>Boolean</td><td>No</td><td>Default: true</td></tr>
+</table>
+
+<h4>Connector Sub-Schema</h4>
+<table>
+  <tr><th>Field</th><th>Type</th><th>Details</th></tr>
+  <tr><td><code>type</code></td><td>Enum</td><td>'CCS', 'CHAdeMO', 'Type2', 'Tesla', 'J1772'</td></tr>
+  <tr><td><code>power</code></td><td>Number</td><td>Power output in kW</td></tr>
+  <tr><td><code>status</code></td><td>Enum</td><td>'available', 'occupied', 'out_of_service', 'reserved'</td></tr>
+  <tr><td><code>currentSession</code></td><td>ObjectId</td><td>Reference to active Booking</td></tr>
+</table>
+<p><strong>Virtuals:</strong> <code>availableConnectors</code> (count of available), <code>totalConnectors</code> (total count)</p>
+<p><strong>Indexes:</strong> <code>location: '2dsphere'</code> for geospatial queries</p>
+
+<h3>9.3 Booking Model</h3>
+<table>
+  <tr><th>Field</th><th>Type</th><th>Required</th><th>Details</th></tr>
+  <tr><td><code>user</code></td><td>ObjectId</td><td>Yes</td><td>Reference to User</td></tr>
+  <tr><td><code>station</code></td><td>ObjectId</td><td>Yes</td><td>Reference to Station</td></tr>
+  <tr><td><code>connectorIndex</code></td><td>Number</td><td>Yes</td><td>Index of connector in station.connectors[]</td></tr>
+  <tr><td><code>status</code></td><td>Enum</td><td>No</td><td>'scheduled' (default), 'active', 'completed', 'cancelled'</td></tr>
+  <tr><td><code>scheduledStart</code></td><td>Date</td><td>Yes</td><td>Planned start time</td></tr>
+  <tr><td><code>scheduledEnd</code></td><td>Date</td><td>Yes</td><td>Planned end time</td></tr>
+  <tr><td><code>actualStart</code></td><td>Date</td><td>No</td><td>Actual session start time</td></tr>
+  <tr><td><code>actualEnd</code></td><td>Date</td><td>No</td><td>Actual session end time</td></tr>
+  <tr><td><code>vehicleInfo.*</code></td><td>Object</td><td>No</td><td>make, model, batteryCapacity, initialCharge, targetCharge</td></tr>
+  <tr><td><code>chargingDetails.*</code></td><td>Object</td><td>No</td><td>energyDelivered (kWh), maxPower (kW), averagePower (kW), finalCharge (%)</td></tr>
+  <tr><td><code>cost.*</code></td><td>Object</td><td>No</td><td>energyCost, timeCost, totalCost (₹), currency</td></tr>
+  <tr><td><code>isSmartScheduled</code></td><td>Boolean</td><td>No</td><td>Whether smart algorithm was used</td></tr>
+  <tr><td><code>smartScheduleDetails.*</code></td><td>Object</td><td>No</td><td>originalRequestedTime, optimizedTime, savingsPercent, reason</td></tr>
+  <tr><td><code>rating.score</code></td><td>Number</td><td>No</td><td>1-5 star rating</td></tr>
+  <tr><td><code>rating.review</code></td><td>String</td><td>No</td><td>Text review</td></tr>
+</table>
+<p><strong>Indexes:</strong> <code>{ user: 1, status: 1 }</code> and <code>{ station: 1, scheduledStart: 1, scheduledEnd: 1 }</code></p>
+
+<h3>9.4 EnergyPrice Model</h3>
+<table>
+  <tr><th>Field</th><th>Type</th><th>Required</th><th>Details</th></tr>
+  <tr><td><code>hour</code></td><td>Number</td><td>Yes</td><td>Hour of day (0-23)</td></tr>
+  <tr><td><code>dayOfWeek</code></td><td>Number</td><td>Yes</td><td>Day of week (0=Sunday to 6=Saturday)</td></tr>
+  <tr><td><code>pricePerKwh</code></td><td>Number</td><td>Yes</td><td>Price per kWh at this hour</td></tr>
+  <tr><td><code>demandLevel</code></td><td>Enum</td><td>Yes</td><td>'low', 'medium', 'high', 'peak'</td></tr>
+  <tr><td><code>gridLoad</code></td><td>Number</td><td>No</td><td>Grid load percentage, default: 0</td></tr>
+</table>
+
+<!-- 10. API ENDPOINTS -->
+<h2 id="api">10. API Endpoints</h2>
+
+<h3>10.1 Authentication — <code>/api/auth</code></h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Description</th></tr>
+  <tr><td>POST</td><td><code>/api/auth/register</code></td><td>No</td><td>Register a new user account</td></tr>
+  <tr><td>POST</td><td><code>/api/auth/login</code></td><td>No</td><td>Login and receive JWT token</td></tr>
+  <tr><td>GET</td><td><code>/api/auth/me</code></td><td>Yes</td><td>Get current authenticated user profile</td></tr>
+  <tr><td>PUT</td><td><code>/api/auth/profile</code></td><td>Yes</td><td>Update user profile, vehicle, preferences</td></tr>
+  <tr><td>PUT</td><td><code>/api/auth/favorites/:stationId</code></td><td>Yes</td><td>Toggle a station as favorite</td></tr>
+</table>
+
+<h4>Register Request</h4>
+<pre><code>POST /api/auth/register
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "password123",
+  "phone": "+91-9876543210",
+  "vehicle": {
+    "make": "Tata",
+    "model": "Nexon EV",
+    "batteryCapacity": 40.5
+  }
+}</code></pre>
+
+<h4>Login Response</h4>
+<pre><code>{
+  "success": true,
+  "token": "eyJhbGciOiJIUzI1NiIs...",
+  "user": {
+    "_id": "...",
+    "name": "John Doe",
+    "email": "john@example.com",
+    "role": "user"
+  }
+}</code></pre>
+
+<h3>10.2 Stations — <code>/api/stations</code></h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Query Parameters</th><th>Description</th></tr>
+  <tr><td>GET</td><td><code>/api/stations</code></td><td>No</td><td>lat, lng, radius, connectorType, minPower, amenities, energySource, page, limit</td><td>List stations with filters</td></tr>
+  <tr><td>GET</td><td><code>/api/stations/nearby</code></td><td>No</td><td>lat*, lng*, radius (default: 5km)</td><td>Find nearby stations (geospatial)</td></tr>
+  <tr><td>GET</td><td><code>/api/stations/:id</code></td><td>No</td><td>—</td><td>Get station details</td></tr>
+  <tr><td>POST</td><td><code>/api/stations</code></td><td>Admin</td><td>—</td><td>Create new station</td></tr>
+  <tr><td>PUT</td><td><code>/api/stations/:id</code></td><td>Admin</td><td>—</td><td>Update station</td></tr>
+  <tr><td>POST</td><td><code>/api/stations/:id/rate</code></td><td>Yes</td><td>—</td><td>Rate a station (1-5)</td></tr>
+</table>
+
+<h3>10.3 Bookings — <code>/api/bookings</code></h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Description</th></tr>
+  <tr><td>POST</td><td><code>/api/bookings</code></td><td>Yes</td><td>Create a new booking</td></tr>
+  <tr><td>GET</td><td><code>/api/bookings</code></td><td>Yes</td><td>List user's bookings (filter by status, paginated)</td></tr>
+  <tr><td>GET</td><td><code>/api/bookings/:id</code></td><td>Yes</td><td>Get booking details (owner only)</td></tr>
+  <tr><td>PUT</td><td><code>/api/bookings/:id/start</code></td><td>Yes</td><td>Start charging session (scheduled → active)</td></tr>
+  <tr><td>PUT</td><td><code>/api/bookings/:id/complete</code></td><td>Yes</td><td>Complete session with charging data</td></tr>
+  <tr><td>PUT</td><td><code>/api/bookings/:id/cancel</code></td><td>Yes</td><td>Cancel a booking</td></tr>
+  <tr><td>POST</td><td><code>/api/bookings/:id/rate</code></td><td>Yes</td><td>Rate completed session</td></tr>
+</table>
+
+<h4>Booking Lifecycle</h4>
+<p>
+  <span class="flow-box">Scheduled</span>
+  <span class="arrow">→</span>
+  <span class="flow-box">Active</span>
+  <span class="arrow">→</span>
+  <span class="flow-box">Completed</span>
+</p>
+<p>
+  <span class="flow-box">Scheduled / Active</span>
+  <span class="arrow">→</span>
+  <span class="flow-box">Cancelled</span>
+</p>
+
+<h4>Cost Calculation Formula</h4>
+<div class="formula">
+  energyCost = energyEstimate × station.pricing.perKwh<br>
+  timeCost = durationHours × 60 × station.pricing.perMinute<br>
+  <strong>totalCost = energyCost + timeCost</strong>
+</div>
+
+<h3>10.4 Smart Scheduling — <code>/api/scheduling</code></h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Description</th></tr>
+  <tr><td>POST</td><td><code>/api/scheduling/optimize</code></td><td>Yes</td><td>Get optimized charging schedule</td></tr>
+  <tr><td>GET</td><td><code>/api/scheduling/forecast</code></td><td>No</td><td>24-hour demand forecast</td></tr>
+  <tr><td>GET</td><td><code>/api/scheduling/current-demand</code></td><td>No</td><td>Current grid demand level &amp; recommendation</td></tr>
+  <tr><td>GET</td><td><code>/api/scheduling/pricing/:stationId</code></td><td>No</td><td>Current pricing for a station</td></tr>
+</table>
+
+<h3>10.5 Dashboard — <code>/api/dashboard</code></h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Description</th></tr>
+  <tr><td>GET</td><td><code>/api/dashboard/stats</code></td><td>Yes</td><td>User stats (bookings, energy, cost, CO₂ saved)</td></tr>
+  <tr><td>GET</td><td><code>/api/dashboard/recent</code></td><td>Yes</td><td>Last 5 bookings</td></tr>
+  <tr><td>GET</td><td><code>/api/dashboard/charging-history</code></td><td>Yes</td><td>30-day charging history (aggregated by day)</td></tr>
+  <tr><td>GET</td><td><code>/api/dashboard/overview</code></td><td>Yes</td><td>Admin overview (total stations, users, bookings)</td></tr>
+</table>
+
+<!-- 11. MIDDLEWARE -->
+<h2 id="middleware">11. Middleware</h2>
+
+<h3>11.1 Authentication Middleware (<code>auth.js</code>)</h3>
+<h4><code>protect</code> Middleware</h4>
+<ol>
+  <li>Extracts JWT from <code>Authorization: Bearer {token}</code> header</li>
+  <li>Verifies token signature using <code>JWT_SECRET</code></li>
+  <li>Decodes user ID from token payload</li>
+  <li>Loads user document from database (excluding password)</li>
+  <li>Attaches user object to <code>req.user</code></li>
+  <li>Returns <code>401 Unauthorized</code> if token is missing/invalid</li>
+</ol>
+
+<h4><code>authorize(...roles)</code> Middleware</h4>
+<ol>
+  <li>Accepts array of allowed roles (e.g., <code>'admin'</code>, <code>'station_owner'</code>)</li>
+  <li>Checks if <code>req.user.role</code> is in the allowed list</li>
+  <li>Returns <code>403 Forbidden</code> if user's role is not authorized</li>
+</ol>
+
+<h3>11.2 Validation Middleware (<code>validators.js</code>)</h3>
+<table>
+  <tr><th>Validator</th><th>Rules</th></tr>
+  <tr><td><code>validateRegister</code></td><td>name (not empty), email (valid format), password (min 6 chars)</td></tr>
+  <tr><td><code>validateLogin</code></td><td>email (valid format), password (not empty)</td></tr>
+  <tr><td><code>validateBooking</code></td><td>stationId (not empty), connectorIndex (integer ≥ 0), scheduledStart (ISO8601), scheduledEnd (ISO8601)</td></tr>
+  <tr><td><code>validateStation</code></td><td>name, street, city, state, zipCode (required), coordinates (array), perKwh (≥ 0), maxCapacity (≥ 0)</td></tr>
+</table>
+
+<h3>11.3 Security Middleware</h3>
+<table>
+  <tr><th>Middleware</th><th>Purpose</th></tr>
+  <tr><td>Helmet</td><td>Sets secure HTTP headers (X-Frame-Options, CSP, etc.)</td></tr>
+  <tr><td>CORS</td><td>Allows requests from <code>http://localhost:3000</code></td></tr>
+  <tr><td>express.json()</td><td>Parses JSON request bodies</td></tr>
+  <tr><td>Morgan</td><td>Logs HTTP requests in development format</td></tr>
+</table>
+
+<!-- 12. SMART CHARGING ALGORITHM -->
+<h2 id="algorithm">12. Smart Charging Algorithm</h2>
+<p>The smart charging algorithm optimizes charging schedules using a <strong>multi-factor weighted scoring system</strong>.</p>
+
+<h3>12.1 Optimization Weights</h3>
+<table>
+  <tr><th>Factor</th><th>Weight</th><th>Description</th></tr>
+  <tr><td>Price</td><td><strong>35%</strong></td><td>Energy cost at the given time — most important factor</td></tr>
+  <tr><td>Demand</td><td><strong>25%</strong></td><td>Grid demand level — reduces peak load</td></tr>
+  <tr><td>Station Load</td><td><strong>20%</strong></td><td>Station capacity utilization</td></tr>
+  <tr><td>Convenience</td><td><strong>20%</strong></td><td>How close to user's preferred time</td></tr>
+</table>
+
+<h3>12.2 Demand Level Classification</h3>
+<table>
+  <tr><th>Hours</th><th>Demand Level</th><th>Price Multiplier</th><th>Grid Load</th></tr>
+  <tr><td>00:00 – 06:00</td><td><span class="badge badge-green">LOW</span></td><td>0.6×</td><td>~20-30%</td></tr>
+  <tr><td>06:00 – 08:00</td><td><span class="badge badge-blue">MEDIUM</span></td><td>0.85×</td><td>~45-55%</td></tr>
+  <tr><td>08:00 – 09:00</td><td><span class="badge badge-amber">HIGH</span></td><td>1.2×</td><td>~65-75%</td></tr>
+  <tr><td>09:00 – 11:00</td><td><span class="badge badge-red">PEAK</span></td><td>1.5×</td><td>~85-95%</td></tr>
+  <tr><td>11:00 – 13:00</td><td><span class="badge badge-amber">HIGH</span></td><td>1.2×</td><td>~65-75%</td></tr>
+  <tr><td>13:00 – 16:00</td><td><span class="badge badge-blue">MEDIUM</span></td><td>0.85×</td><td>~45-55%</td></tr>
+  <tr><td>16:00 – 17:00</td><td><span class="badge badge-amber">HIGH</span></td><td>1.2×</td><td>~65-75%</td></tr>
+  <tr><td>17:00 – 19:00</td><td><span class="badge badge-red">PEAK</span></td><td>1.5×</td><td>~85-95%</td></tr>
+  <tr><td>19:00 – 20:00</td><td><span class="badge badge-amber">HIGH</span></td><td>1.2×</td><td>~65-75%</td></tr>
+  <tr><td>20:00 – 22:00</td><td><span class="badge badge-blue">MEDIUM</span></td><td>0.85×</td><td>~45-55%</td></tr>
+  <tr><td>22:00 – 00:00</td><td><span class="badge badge-green">LOW</span></td><td>0.6×</td><td>~20-30%</td></tr>
+</table>
+
+<h3>12.3 Scoring Formulas</h3>
+<div class="formula">
+  <strong>1. Price Score</strong> = 1 − (energyPrice / 15)<br><br>
+  <strong>2. Demand Score</strong> = { low: 1.0, medium: 0.7, high: 0.4, peak: 0.1 }<br><br>
+  <strong>3. Station Load Score</strong> = 1 − (station.currentLoad / 100)<br><br>
+  <strong>4. Convenience Score</strong> = max(0, 1 − |slotStart − preferredStart| / 12 hours)<br><br>
+  <strong>Total Score = 0.35 × priceScore + 0.25 × demandScore + 0.20 × loadScore + 0.20 × convenienceScore</strong>
+</div>
+
+<h3>12.4 Algorithm Steps</h3>
+<ol>
+  <li>Calculate energy needed: <code>(targetCharge − currentCharge) / 100 × batteryCapacity</code></li>
+  <li>Calculate charging duration: <code>energyNeeded / (connectorPower × 0.9 efficiency)</code></li>
+  <li>Generate candidate time slots at 30-minute intervals between preferred start and deadline</li>
+  <li>Score each candidate using the weighted formula above</li>
+  <li>Check connector availability for each slot (no booking conflicts)</li>
+  <li>Select the highest-scoring available slot</li>
+  <li>Calculate savings compared to the user's originally requested time</li>
+  <li>Return optimized schedule with score breakdown and savings info</li>
+</ol>
+
+<!-- 13. BACKGROUND SCHEDULER -->
+<h2 id="scheduler">13. Background Scheduler</h2>
+<p>A <strong>node-cron</strong> job runs <strong>every 5 minutes</strong> to maintain system consistency:</p>
+
+<h3>Tasks Performed</h3>
+<ol>
+  <li><strong>Auto-start bookings:</strong> If a booking's <code>scheduledStart</code> has passed and status is 'scheduled', it transitions to 'active'</li>
+  <li><strong>Auto-complete bookings:</strong> If a booking's <code>scheduledEnd</code> has passed and status is 'active', it transitions to 'completed'</li>
+  <li><strong>Recalculate station load:</strong> Updates <code>currentLoad</code> percentage based on active sessions</li>
+  <li><strong>Update connector status:</strong> Syncs connector availability based on active bookings</li>
+  <li><strong>Emit real-time updates:</strong> Broadcasts station changes via Socket.IO to all connected clients</li>
+</ol>
+
+<pre><code>// Cron schedule: Every 5 minutes
+cron.schedule('*/5 * * * *', async () => {
+  // Update overdue bookings
+  // Recalculate station loads
+  // Emit socket updates
+});</code></pre>
+
+<!-- 14. REAL-TIME UPDATES -->
+<h2 id="realtime">14. Real-Time Updates (WebSocket)</h2>
+
+<h3>Socket.IO Configuration</h3>
+<table>
+  <tr><th>Aspect</th><th>Details</th></tr>
+  <tr><td>Server</td><td>Socket.IO attached to HTTP server on port 5000</td></tr>
+  <tr><td>Client</td><td>Socket.IO client connects to <code>http://localhost:5000</code></td></tr>
+  <tr><td>CORS</td><td>Allowed origin: <code>http://localhost:3000</code></td></tr>
+  <tr><td>Auto Connect</td><td>Disabled — connected manually when needed</td></tr>
+</table>
+
+<h3>Events</h3>
+<table>
+  <tr><th>Event</th><th>Direction</th><th>Payload</th><th>Description</th></tr>
+  <tr><td><code>connection</code></td><td>Client → Server</td><td>—</td><td>Client connects</td></tr>
+  <tr><td><code>join-station</code></td><td>Client → Server</td><td>stationId</td><td>Subscribe to station updates</td></tr>
+  <tr><td><code>leave-station</code></td><td>Client → Server</td><td>stationId</td><td>Unsubscribe from station</td></tr>
+  <tr><td><code>station-update</code></td><td>Server → Client</td><td>{ stationId, connectors, availableConnectors }</td><td>Station availability changed</td></tr>
+  <tr><td><code>disconnect</code></td><td>Client → Server</td><td>—</td><td>Client disconnects</td></tr>
+</table>
+<p>Updates are emitted when: a booking is created, started, completed, or cancelled — any action that changes connector status.</p>
+
+<!-- 15. FRONTEND ARCHITECTURE -->
+<h2 id="frontend">15. Frontend Architecture</h2>
+
+<h3>Routing Structure</h3>
+<pre><code>/ (Root - ProtectedRoute with Layout shell)
+├── /dashboard          → Dashboard.js
+├── /stations           → StationLocator.js
+├── /stations/:id       → StationDetail.js
+├── /scheduling         → SmartScheduling.js
+├── /bookings           → MyBookings.js
+├── /profile            → Profile.js
+└── /add-station        → AddStation.js (admin only)
+
+/login                  → Login.js (PublicRoute)
+/register               → Register.js (PublicRoute)
+/* (catch-all)          → Redirect to /</code></pre>
+
+<h3>Route Protection</h3>
+<ul>
+  <li><strong>PublicRoute:</strong> Accessible only when NOT logged in. Redirects to <code>/dashboard</code> if authenticated.</li>
+  <li><strong>ProtectedRoute:</strong> Accessible only when logged in. Redirects to <code>/login</code> if not authenticated.</li>
+  <li><strong>Admin routes:</strong> <code>/add-station</code> is visible in sidebar only for admin/station_owner roles.</li>
+</ul>
+
+<!-- 16. APPLICATION PAGES -->
+<h2 id="pages">16. Application Pages</h2>
+
+<h3>16.1 Login Page</h3>
+<ul>
+  <li>Email and password input fields with icons</li>
+  <li>Form validation and error display via toast notifications</li>
+  <li>Loading spinner during submission</li>
+  <li>Link to registration page</li>
+  <li>Demo credentials displayed for easy testing</li>
+  <li>Branded with EV Charge logo and green gradient</li>
+</ul>
+
+<h3>16.2 Register Page</h3>
+<ul>
+  <li>Fields: Name, Phone, Email, Password, Confirm Password</li>
+  <li>Optional vehicle details: Make, Model, Battery Capacity (kWh)</li>
+  <li>Client-side password match validation</li>
+  <li>Auto-login after successful registration</li>
+  <li>Link back to login page</li>
+</ul>
+
+<h3>16.3 Dashboard Page</h3>
+<ul>
+  <li><strong>Welcome header</strong> with user's first name and "Find Station" CTA button</li>
+  <li><strong>Current demand banner:</strong> Color-coded (green/blue/amber/red) with recommendation text</li>
+  <li><strong>4 stat cards:</strong>
+    <ul>
+      <li>Total Bookings (with active count)</li>
+      <li>Energy Consumed (kWh with CO₂ savings)</li>
+      <li>Total Spent (₹ with average per session)</li>
+      <li>Smart Savings (₹ via smart scheduling)</li>
+    </ul>
+  </li>
+  <li><strong>24-hour demand forecast</strong> bar chart</li>
+  <li><strong>Recent bookings</strong> list (last 5) with status badges</li>
+  <li><strong>Vehicle info card</strong> with battery charge visualization bar</li>
+  <li>Data refreshes on every navigation to dashboard</li>
+</ul>
+
+<h3>16.4 Station Locator Page</h3>
+<ul>
+  <li><strong>Geolocation:</strong> Automatically detects user's position (falls back to Bangalore coordinates)</li>
+  <li><strong>Search bar:</strong> Text search by station name, city, or address</li>
+  <li><strong>Filter chips:</strong>
+    <ul>
+      <li>Available Now toggle</li>
+      <li>Connector types: CCS, CHAdeMO, Type2, Tesla, J1772</li>
+      <li>Energy sources: Solar, Wind, Hybrid, Grid</li>
+    </ul>
+  </li>
+  <li><strong>View toggle:</strong> Grid view or Map view</li>
+  <li><strong>Station count:</strong> Shows number of stations found</li>
+  <li><strong>Grid view:</strong> Responsive card grid (auto-fill, min 340px per card)</li>
+  <li><strong>Map view:</strong> Interactive Leaflet map with markers</li>
+  <li>Click on any station → navigates to Station Detail page</li>
+</ul>
+
+<h3>16.5 Station Detail Page</h3>
+<ul>
+  <li><strong>Real-time updates</strong> via WebSocket (auto-joins station room)</li>
+  <li><strong>Station header:</strong> Name, energy source badge, full address, star rating</li>
+  <li><strong>Save to favorites</strong> button (toggle)</li>
+  <li><strong>Left column:</strong>
+    <ul>
+      <li>Connectors table — type, power (kW), status with color-coded badges</li>
+      <li>Amenities display — icons for wifi, restroom, cafe, etc.</li>
+      <li>Interactive Leaflet map centered on station location</li>
+    </ul>
+  </li>
+  <li><strong>Right column:</strong>
+    <ul>
+      <li>"Book Charging" CTA button (disabled if no available connectors)</li>
+      <li>Pricing card — base rate, current rate with demand multiplier, best charging time</li>
+      <li>Operating hours display</li>
+      <li>Station load progress bar (percentage)</li>
+    </ul>
+  </li>
+  <li><strong>Booking modal</strong> opens on CTA click</li>
+</ul>
+
+<h3>16.6 Smart Scheduling Page</h3>
+<ul>
+  <li><strong>Current demand indicator</strong> with level and recommendation</li>
+  <li><strong>Optimizer form (left column):</strong>
+    <ul>
+      <li>Station selector dropdown</li>
+      <li>Connector selector (populated from selected station)</li>
+      <li>Battery capacity (kWh), Current charge (%), Target charge (%)</li>
+      <li>Visual charge level bar</li>
+      <li>Earliest start and Deadline date-time pickers</li>
+      <li>"Optimize Schedule" button</li>
+    </ul>
+  </li>
+  <li><strong>Optimization result (when available):</strong>
+    <ul>
+      <li>Savings highlight — percentage or "Optimal" badge</li>
+      <li>3-card breakdown: Duration, Energy needed, Rate per kWh</li>
+      <li>Schedule comparison: original time vs. optimized time</li>
+      <li>Score breakdown: individual scores for price, demand, load, convenience</li>
+      <li>Two action buttons: "Book Optimized Time" / "Book My Original Time"</li>
+    </ul>
+  </li>
+  <li><strong>Right column:</strong> 24-hour demand forecast chart + 5 smart charging tips</li>
+</ul>
+
+<h3>16.7 My Bookings Page</h3>
+<ul>
+  <li><strong>Tab navigation:</strong> All | Scheduled | Active | Completed | Cancelled</li>
+  <li><strong>Empty state</strong> with illustration when no bookings match</li>
+  <li><strong>Each booking card shows:</strong>
+    <ul>
+      <li>Station name, status badge (color-coded), smart schedule badge</li>
+      <li>Details grid: Date, Time range, Connector type, Estimated cost</li>
+      <li>Smart schedule details section (if applicable) — original vs optimized time, savings</li>
+      <li>Charging details (for completed sessions) — energy, power, final charge</li>
+    </ul>
+  </li>
+  <li><strong>Action buttons:</strong>
+    <ul>
+      <li>Scheduled → "Start Charging" + "Cancel" buttons</li>
+      <li>Active → "Complete Session" button</li>
+      <li>Completed → Rating/review (optional)</li>
+    </ul>
+  </li>
+</ul>
+
+<h3>16.8 Profile Page</h3>
+<ul>
+  <li><strong>Section 1 — Personal Information:</strong> Name (editable), Email (read-only), Phone (editable)</li>
+  <li><strong>Section 2 — Vehicle Information:</strong> Make, Model, Year, Battery Capacity, Current Charge (range slider 0-100%)</li>
+  <li><strong>Section 3 — Charging Preferences:</strong> Max charging cost (₹/session), Preferred time (morning/afternoon/evening/night), Notifications toggle</li>
+  <li>"Save Changes" button with loading state</li>
+  <li>Success/error toast notifications</li>
+</ul>
+
+<h3>16.9 Add Station Page (Admin Only)</h3>
+<ul>
+  <li><strong>Section 1 — Station Details:</strong> Name*, Description, Energy source (dropdown), Max capacity (kW)*</li>
+  <li><strong>Section 2 — Address &amp; Location:</strong> Street*, City*, State*, ZIP*, Country, Longitude*, Latitude*</li>
+  <li><strong>Section 3 — Connectors:</strong> Dynamic list — add/remove connectors. Each: Type (dropdown), Power (kW). Minimum 1 required.</li>
+  <li><strong>Section 4 — Pricing:</strong> Price per kWh*, Price per minute</li>
+  <li><strong>Section 5 — Operating Hours:</strong> 24-hours toggle OR custom open/close time pickers</li>
+  <li>Form validation before submission</li>
+  <li>Redirects to /stations on success</li>
+</ul>
+
+<!-- 17. REUSABLE COMPONENTS -->
+<h2 id="components">17. Reusable Components</h2>
+
+<h3>17.1 Layout Component</h3>
+<p>The main application shell wrapping all protected pages.</p>
+<ul>
+  <li><strong>Sidebar (desktop):</strong> Fixed 260px width, dark gradient background</li>
+  <li><strong>Brand section:</strong> Lightning bolt icon + "EV Charge" text</li>
+  <li><strong>Navigation menu:</strong>
+    <ul>
+      <li>Dashboard (FiGrid icon)</li>
+      <li>Find Stations (FiMapPin icon)</li>
+      <li>Smart Scheduling (FiClock icon)</li>
+      <li>My Bookings (FiCalendar icon)</li>
+      <li>Profile (FiUser icon)</li>
+    </ul>
+  </li>
+  <li><strong>Admin section</strong> (visible only for admin/station_owner): Add Station (FiPlusCircle icon)</li>
+  <li><strong>Account section:</strong> Logout button</li>
+  <li><strong>User card:</strong> Avatar circle, name, email</li>
+  <li><strong>Mobile:</strong> Hamburger menu toggle, sidebar slides in as overlay with backdrop</li>
+  <li>Uses React Router's <code>&lt;Outlet /&gt;</code> for nested page rendering</li>
+</ul>
+
+<h3>17.2 StationCard Component</h3>
+<ul>
+  <li>Displays station summary in card format</li>
+  <li>Shows: name, rating badge, address, max power, energy source, distance (if available)</li>
+  <li>Connector type badges (e.g., "CCS · 150kW")</li>
+  <li>First 6 amenity icons</li>
+  <li>Footer: price per kWh and availability status (green/amber/red dot)</li>
+  <li>Clicking navigates to <code>/stations/:id</code></li>
+</ul>
+
+<h3>17.3 StationMap Component (Leaflet)</h3>
+<ul>
+  <li>Interactive map centered on Bangalore (12.9716, 77.5946)</li>
+  <li>Uses OpenStreetMap tile layer</li>
+  <li>Custom markers:
+    <ul>
+      <li><span class="badge badge-green">Green marker</span> — Station has available connectors</li>
+      <li><span class="badge badge-red">Red marker</span> — Station fully occupied</li>
+    </ul>
+  </li>
+  <li>Popup on marker click: station name, address, availability count, price, distance</li>
+  <li>Optional <code>onStationClick</code> callback prop</li>
+</ul>
+
+<h3>17.4 BookingModal Component</h3>
+<ul>
+  <li>Modal overlay for creating a booking</li>
+  <li>Connector selector dropdown (only available connectors enabled)</li>
+  <li>Start/End datetime pickers</li>
+  <li><strong>Smart scheduling toggle:</strong>
+    <ul>
+      <li>When enabled: battery capacity, current charge, target charge inputs appear</li>
+      <li>"Optimize" button calls <code>POST /api/scheduling/optimize</code></li>
+      <li>Shows optimization result: savings, score breakdown, time comparison</li>
+    </ul>
+  </li>
+  <li>Action buttons: "Book Optimized Time" / "Book My Time" / "Book Now"</li>
+  <li>Close button (X)</li>
+</ul>
+
+<h3>17.5 DemandForecast Component</h3>
+<ul>
+  <li>24-hour bar chart visualization</li>
+  <li>Each bar represents 1 hour with height proportional to grid load</li>
+  <li>Color-coded by demand level:
+    <span class="badge badge-green">Low</span>
+    <span class="badge badge-blue">Medium</span>
+    <span class="badge badge-amber">High</span>
+    <span class="badge badge-red">Peak</span>
+  </li>
+  <li>Hour labels at intervals (0:00, 3:00, 6:00, ...)</li>
+  <li>Hover tooltip: "14:00 · ₹12/kWh · 85% load"</li>
+  <li>Color legend at bottom</li>
+</ul>
+
+<!-- 18. STATE MANAGEMENT -->
+<h2 id="state">18. State Management</h2>
+
+<h3>AuthContext (React Context API + useReducer)</h3>
+
+<h4>State Structure</h4>
+<pre><code>{
+  user: null | UserObject,
+  token: null | "JWT string",
+  loading: true | false,
+  error: null | "error message"
+}</code></pre>
+
+<h4>Reducer Actions</h4>
+<table>
+  <tr><th>Action</th><th>Effect</th></tr>
+  <tr><td><code>SET_LOADING</code></td><td>Sets loading=true, clears error</td></tr>
+  <tr><td><code>LOGIN_SUCCESS</code></td><td>Sets user &amp; token, saves token to localStorage</td></tr>
+  <tr><td><code>REGISTER_SUCCESS</code></td><td>Sets user &amp; token, saves token to localStorage</td></tr>
+  <tr><td><code>USER_LOADED</code></td><td>Sets user from /auth/me response, loading=false</td></tr>
+  <tr><td><code>AUTH_ERROR</code></td><td>Clears user/token, removes from localStorage</td></tr>
+  <tr><td><code>LOGOUT</code></td><td>Clears user/token, removes from localStorage</td></tr>
+  <tr><td><code>SET_ERROR</code></td><td>Sets error message</td></tr>
+  <tr><td><code>UPDATE_USER</code></td><td>Updates user object</td></tr>
+</table>
+
+<h4>Context Methods</h4>
+<table>
+  <tr><th>Method</th><th>API Call</th><th>Description</th></tr>
+  <tr><td><code>login(email, password)</code></td><td>POST /api/auth/login</td><td>Authenticate user</td></tr>
+  <tr><td><code>register(data)</code></td><td>POST /api/auth/register</td><td>Create new account</td></tr>
+  <tr><td><code>logout()</code></td><td>—</td><td>Clear auth state</td></tr>
+  <tr><td><code>updateProfile(data)</code></td><td>PUT /api/auth/profile</td><td>Update user details</td></tr>
+  <tr><td><code>toggleFavorite(stationId)</code></td><td>PUT /api/auth/favorites/:id</td><td>Add/remove favorite station</td></tr>
+</table>
+
+<p>All components access auth state via <code>useAuth()</code> custom hook.</p>
+
+<!-- 19. CLIENT SERVICES -->
+<h2 id="services">19. Client Services</h2>
+
+<h3>19.1 API Service (<code>api.js</code>)</h3>
+<ul>
+  <li>Axios instance with <code>baseURL: 'http://localhost:5000/api'</code></li>
+  <li><strong>Request interceptor:</strong> Reads JWT token from localStorage and adds <code>Authorization: Bearer {token}</code> header to every request</li>
+  <li><strong>Response interceptor:</strong> On 401 response, removes token from localStorage and redirects to <code>/login</code> (handles expired tokens)</li>
+</ul>
+
+<h3>19.2 Socket Service (<code>socket.js</code>)</h3>
+<table>
+  <tr><th>Function</th><th>Description</th></tr>
+  <tr><td><code>connectSocket()</code></td><td>Establish WebSocket connection to server</td></tr>
+  <tr><td><code>disconnectSocket()</code></td><td>Close WebSocket connection</td></tr>
+  <tr><td><code>joinStation(stationId)</code></td><td>Subscribe to a station's real-time updates</td></tr>
+  <tr><td><code>leaveStation(stationId)</code></td><td>Unsubscribe from a station's updates</td></tr>
+  <tr><td><code>onStationUpdate(callback)</code></td><td>Listen for 'station-update' events</td></tr>
+  <tr><td><code>offStationUpdate(callback)</code></td><td>Remove 'station-update' listener</td></tr>
+</table>
+
+<!-- 20. UI DESIGN SYSTEM -->
+<h2 id="styling">20. UI Design System</h2>
+
+<h3>20.1 CSS Variables (Theme)</h3>
+<table>
+  <tr><th>Variable</th><th>Value</th><th>Usage</th></tr>
+  <tr><td><code>--primary</code></td><td>#10b981</td><td>Main brand color (teal/green)</td></tr>
+  <tr><td><code>--primary-dark</code></td><td>#059669</td><td>Hover/active states</td></tr>
+  <tr><td><code>--primary-light</code></td><td>#34d399</td><td>Light accents</td></tr>
+  <tr><td><code>--secondary</code></td><td>#3b82f6</td><td>Blue accent color</td></tr>
+  <tr><td><code>--accent</code></td><td>#f59e0b</td><td>Amber/orange highlights</td></tr>
+  <tr><td><code>--danger</code></td><td>#ef4444</td><td>Error/delete actions</td></tr>
+  <tr><td><code>--warning</code></td><td>#f97316</td><td>Warning states</td></tr>
+  <tr><td><code>--success</code></td><td>#22c55e</td><td>Success states</td></tr>
+</table>
+
+<h3>20.2 Component Styles</h3>
+<table>
+  <tr><th>Component</th><th>Key Styles</th></tr>
+  <tr><td>Sidebar</td><td>260px fixed width, dark gradient, active item with green gradient</td></tr>
+  <tr><td>Cards</td><td>24px padding, 10px radius, subtle shadow, 1px border</td></tr>
+  <tr><td>Buttons</td><td>Variants: primary (green), secondary (blue), outline, danger, sm/lg/block</td></tr>
+  <tr><td>Forms</td><td>2-column grid, green focus border + shadow</td></tr>
+  <tr><td>Stat Cards</td><td>48px icon box with color, value + change indicator</td></tr>
+  <tr><td>Badges</td><td>Rounded pills: success (green), info (blue), warning (amber), danger (red)</td></tr>
+  <tr><td>Tabs</td><td>Horizontal tab row, active tab with green underline</td></tr>
+  <tr><td>Map</td><td>450px height, custom Leaflet marker styling</td></tr>
+</table>
+
+<h3>20.3 Animations</h3>
+<table>
+  <tr><th>Animation</th><th>Effect</th><th>Duration</th></tr>
+  <tr><td><code>fadeIn</code></td><td>Opacity 0→1, translateY 10px→0</td><td>0.3s</td></tr>
+  <tr><td><code>spin</code></td><td>Rotation 0→360°</td><td>0.8s</td></tr>
+  <tr><td><code>modalIn</code></td><td>Scale 0.95→1, opacity 0→1</td><td>0.2s</td></tr>
+  <tr><td>Hover effects</td><td>translateY(-2px), shadow increase</td><td>0.2s</td></tr>
+</table>
+
+<h3>20.4 Responsive Design</h3>
+<ul>
+  <li><strong>Breakpoint:</strong> 768px</li>
+  <li><strong>Desktop:</strong> Fixed sidebar + main content with margin-left</li>
+  <li><strong>Mobile:</strong> Sidebar becomes overlay with backdrop, hamburger toggle, single-column layouts, stacked grids</li>
+</ul>
+
+<!-- 21. SECURITY -->
+<h2 id="security">21. Security</h2>
+<table>
+  <tr><th>Measure</th><th>Implementation</th></tr>
+  <tr><td>Password Hashing</td><td>bcrypt with 12 salt rounds — passwords never stored in plain text</td></tr>
+  <tr><td>JWT Authentication</td><td>Signed tokens with secret key, 7-day expiry</td></tr>
+  <tr><td>Role-Based Access</td><td>authorize() middleware restricts endpoints by role</td></tr>
+  <tr><td>Input Validation</td><td>express-validator on all user inputs (register, login, booking, station)</td></tr>
+  <tr><td>HTTP Security Headers</td><td>Helmet middleware sets CSP, X-Frame-Options, etc.</td></tr>
+  <tr><td>CORS</td><td>Restricted to frontend origin (http://localhost:3000)</td></tr>
+  <tr><td>Authorization Checks</td><td>Booking operations verify ownership (user can only modify own bookings)</td></tr>
+  <tr><td>Token Auto-Expiry</td><td>401 response intercepted → auto-redirect to login, token removed</td></tr>
+</table>
+
+<!-- 22. SEED DATA -->
+<h2 id="seed">22. Seed Data</h2>
+
+<h3>22.1 Demo Accounts</h3>
+<table>
+  <tr><th>Role</th><th>Email</th><th>Password</th><th>Details</th></tr>
+  <tr><td><span class="badge badge-red">Admin</span></td><td>admin@evcharge.com</td><td>admin123</td><td>Full admin access, can add stations</td></tr>
+  <tr><td><span class="badge badge-blue">User</span></td><td>demo@evcharge.com</td><td>demo123</td><td>Tata Nexon EV (2024, 40.5 kWh, 45% charge)</td></tr>
+</table>
+
+<h3>22.2 Seeded Charging Stations (8 in Bangalore)</h3>
+<table>
+  <tr><th>#</th><th>Station Name</th><th>Location</th><th>Connectors</th><th>Capacity</th><th>Price/kWh</th><th>Energy</th><th>Rating</th></tr>
+  <tr><td>1</td><td>GreenCharge Hub - Koramangala</td><td>5th Block, Koramangala</td><td>5 (CCS×2, CHAdeMO, Type2×2)</td><td>194 kW</td><td>₹12</td><td>Solar</td><td>4.5★</td></tr>
+  <tr><td>2</td><td>ElectroDrive Station - Indiranagar</td><td>100 Feet Road, Indiranagar</td><td>4 (CCS×2, CHAdeMO, Type2)</td><td>384 kW</td><td>₹14</td><td>Hybrid</td><td>4.3★</td></tr>
+  <tr><td>3</td><td>PowerUp Station - Whitefield</td><td>ITPL Main Road, Whitefield</td><td>4 (CCS, Type2×2, J1772)</td><td>111 kW</td><td>₹10</td><td>Grid</td><td>4.1★</td></tr>
+  <tr><td>4</td><td>EcoCharge Plaza - MG Road</td><td>MG Road, Bangalore</td><td>6 (CCS×3, CHAdeMO, Type2×2)</td><td>715 kW</td><td>₹16</td><td>Solar</td><td>4.7★</td></tr>
+  <tr><td>5</td><td>VoltStation - Electronic City</td><td>Phase 1, Electronic City</td><td>3 (CCS, CHAdeMO, Type2)</td><td>122 kW</td><td>₹8</td><td>Wind</td><td>4.0★</td></tr>
+  <tr><td>6</td><td>ChargePoint Express - HSR Layout</td><td>Sector 7, HSR Layout</td><td>5 (CCS×2, Type2×2, J1772)</td><td>252 kW</td><td>₹11</td><td>Hybrid</td><td>4.4★</td></tr>
+  <tr><td>7</td><td>SmartCharge Hub - Jayanagar</td><td>4th Block, Jayanagar</td><td>3 (CCS, Type2×2)</td><td>93 kW</td><td>₹9</td><td>Solar</td><td>4.2★</td></tr>
+  <tr><td>8</td><td>TurboCharge Station - Marathahalli</td><td>ORR, Marathahalli</td><td>5 (CCS×2, CHAdeMO, Type2, Tesla)</td><td>484 kW</td><td>₹13</td><td>Hybrid</td><td>4.6★</td></tr>
+</table>
+
+<h3>22.3 Energy Pricing Data</h3>
+<p>168 records covering every hour of every day of the week:</p>
+<table>
+  <tr><th>Time Period</th><th>Demand</th><th>Price (₹/kWh)</th><th>Grid Load</th></tr>
+  <tr><td>00:00 – 06:00</td><td>Low</td><td>₹4.80</td><td>20-30%</td></tr>
+  <tr><td>06:00 – 08:00</td><td>Medium</td><td>₹6.80</td><td>45-55%</td></tr>
+  <tr><td>08:00 – 09:00</td><td>High</td><td>₹9.60</td><td>65-75%</td></tr>
+  <tr><td>09:00 – 11:00</td><td>Peak</td><td>₹12.00</td><td>85-95%</td></tr>
+  <tr><td>11:00 – 13:00</td><td>High</td><td>₹9.60</td><td>65-75%</td></tr>
+  <tr><td>13:00 – 16:00</td><td>Medium</td><td>₹6.80</td><td>45-55%</td></tr>
+  <tr><td>16:00 – 17:00</td><td>High</td><td>₹9.60</td><td>65-75%</td></tr>
+  <tr><td>17:00 – 19:00</td><td>Peak</td><td>₹12.00</td><td>85-95%</td></tr>
+  <tr><td>19:00 – 20:00</td><td>High</td><td>₹9.60</td><td>65-75%</td></tr>
+  <tr><td>20:00 – 22:00</td><td>Medium</td><td>₹6.80</td><td>45-55%</td></tr>
+  <tr><td>22:00 – 00:00</td><td>Low</td><td>₹4.80</td><td>20-30%</td></tr>
+</table>
+<p>Weekend rates are approximately 10% lower than weekday rates.</p>
+
+<!-- 23. AVAILABLE SCRIPTS -->
+<h2 id="scripts">23. Available Scripts</h2>
+<table>
+  <tr><th>Command</th><th>What It Does</th></tr>
+  <tr><td><code>npm run dev</code></td><td>Starts both backend (port 5000) and frontend (port 3000) concurrently</td></tr>
+  <tr><td><code>npm run server</code></td><td>Starts only the backend with nodemon (auto-restart on file changes)</td></tr>
+  <tr><td><code>npm run client</code></td><td>Starts only the React frontend development server</td></tr>
+  <tr><td><code>npm run seed</code></td><td>Seeds the database with demo users, stations, and energy prices</td></tr>
+  <tr><td><code>npm start</code></td><td>Starts the backend in production mode (no auto-restart)</td></tr>
+  <tr><td><code>npm run install-all</code></td><td>Installs both backend and frontend dependencies</td></tr>
+</table>
+
+<!-- 24. USER WORKFLOW -->
+<h2 id="workflow">24. User Workflow</h2>
+
+<h3>24.1 New User Journey</h3>
+<ol>
+  <li><strong>Register</strong> at <code>/register</code> — enter name, email, password, and optionally vehicle details</li>
+  <li><strong>Dashboard</strong> — see welcome message, current grid demand, and recommendations</li>
+  <li><strong>Find Station</strong> — browse map or search/filter stations, view details</li>
+  <li><strong>Book Session</strong> — choose connector, set time, optionally use smart scheduling</li>
+  <li><strong>Smart Optimize</strong> — algorithm suggests optimal time for lower cost</li>
+  <li><strong>Start Charging</strong> — when at station, start the session from My Bookings</li>
+  <li><strong>Complete Session</strong> — end the session, system calculates actual cost and energy</li>
+  <li><strong>Rate &amp; Review</strong> — rate the charging experience</li>
+  <li><strong>Dashboard</strong> — view updated stats, energy consumed, CO₂ saved, total spending</li>
+</ol>
+
+<h3>24.2 Admin Workflow</h3>
+<ol>
+  <li><strong>Login</strong> as admin (admin@evcharge.com / admin123)</li>
+  <li><strong>Add Station</strong> — create new charging stations with full details (connectors, pricing, location, amenities)</li>
+  <li><strong>Monitor</strong> — view admin overview stats (total stations, users, bookings, active sessions)</li>
+</ol>
+
+<h3>24.3 Booking State Flow</h3>
+<p>
+  <span class="flow-box">User creates booking</span>
+  <span class="arrow">→</span>
+  <span class="flow-box">Status: SCHEDULED</span>
+  <span class="arrow">→</span>
+  <span class="flow-box">User clicks "Start"</span>
+  <span class="arrow">→</span>
+  <span class="flow-box">Status: ACTIVE</span>
+  <span class="arrow">→</span>
+  <span class="flow-box">User clicks "Complete"</span>
+  <span class="arrow">→</span>
+  <span class="flow-box">Status: COMPLETED</span>
+</p>
+<br>
+<p>
+  <span class="flow-box">SCHEDULED or ACTIVE</span>
+  <span class="arrow">→</span>
+  <span class="flow-box">User clicks "Cancel"</span>
+  <span class="arrow">→</span>
+  <span class="flow-box">Status: CANCELLED</span>
+</p>
+
+<hr>
+
+<div style="text-align: center; padding: 40px 0; color: #6b7280;">
+  <p style="font-size: 16px; font-weight: 600;">EV Smart Charging Application</p>
+  <p>Complete Documentation &bull; Version 1.0.0 &bull; May 2026</p>
+  <p style="font-size: 24px; margin-top: 10px;">⚡</p>
+</div>
+
+</body>
+</html>
